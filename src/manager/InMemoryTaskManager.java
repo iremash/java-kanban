@@ -78,16 +78,25 @@ public class InMemoryTaskManager implements TaskManager {
 
     @Override
     public void deleteAllTasks() {
+        for (Integer taskId : tasks.keySet()) {
+            history.remove(taskId);
+        }
         tasks.clear();
     }
 
     @Override
     public void deleteAllSubtasks() {
+        for (Integer subtaskId : subtasks.keySet()) {
+            history.remove(subtaskId);
+        }
         subtasks.clear();
     }
 
     @Override
     public void deleteAllEpics() {
+        for (Integer epicId : epics.keySet()) {
+            history.remove(epicId);
+        }
         epics.clear();
     }
 
@@ -133,6 +142,7 @@ public class InMemoryTaskManager implements TaskManager {
                 break;
             default:
         }
+        history.remove(taskId);
     }
 
     @Override

@@ -35,4 +35,14 @@ class InMemoryTaskManagerTest {
         taskManager.addTask(task2);
         assertNotEquals(task1, task2, "У разных задач меняется id");
     }
+    @Test
+    void epicsNotHaveIdOfDeletedSubtask() {
+        Epic epic = new Epic("name", "details");
+        Subtask subtask = new Subtask("name", "details", epic);
+
+        taskManager.addEpic(epic);
+        taskManager.addSubtask(subtask);
+        taskManager.removeById(subtask.getId());
+        assertTrue(taskManager.getEpicsSubtasks(epic).isEmpty());
+    }
 }
