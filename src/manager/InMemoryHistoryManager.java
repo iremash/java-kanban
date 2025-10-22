@@ -3,12 +3,12 @@ package manager;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import model.Task;
-import model.Node;
 
 public class InMemoryHistoryManager implements HistoryManager {
-    private final HashMap<Integer, Node> nodeMap = new HashMap<>();
+    private final Map<Integer, Node> nodeMap = new HashMap<>();
     private final HistoryList historyList = new HistoryList();
 
     @Override
@@ -18,9 +18,13 @@ public class InMemoryHistoryManager implements HistoryManager {
 
     @Override
     public void remove(int id) {
-        if (nodeMap.containsKey(id)) {
+        if (nodeExists(id)) {
             removeNode(nodeMap.get(id));
         }
+    }
+
+    public boolean nodeExists(int id) {
+        return nodeMap.containsKey(id);
     }
 
     @Override
@@ -44,7 +48,7 @@ public class InMemoryHistoryManager implements HistoryManager {
         }
     }
 
-    public static class HistoryList {
+    private static class HistoryList {
         private Node head = null;
         private Node tail = null;
 

@@ -1,4 +1,6 @@
-package model;
+package manager;
+
+import model.Task;
 
 public class Node {
     private final Task data;
